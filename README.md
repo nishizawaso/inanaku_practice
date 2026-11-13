@@ -7,3 +7,8 @@
 网站由 `index.html` 和 `audio/` 组成，无需安装或运行后台。
 
 本仓库完整复制本地 `songs/inanaku/practice` 的全部内容，额外加入本说明和 `.nojekyll`。曲目小节与和弦标注见页面，使用方法详见 `README.txt`。
+
+## Practice songs
+
+- [嘶く](https://nishizawaso.github.io/inanaku_practice/)
+- [花降らし](https://nishizawaso.github.io/inanaku_practice/hanafurashi/)
