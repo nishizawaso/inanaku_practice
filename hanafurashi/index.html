@@ -159,6 +159,7 @@ function tr(key, ...values) {
 }
 const trackName = track => trackNames[track.key] ? localized(trackNames[track.key]) : track.label;
 function sectionName(name) {
+  if (language === 'zh' && name) return name;
   if (!name) return localized(['开头', 'Opening', '冒頭']);
   if (sectionNames[name]) return localized(sectionNames[name]);
   return /^[AB]['0-9]*$/.test(name) ? localized([name + ' 段', 'Verse ' + name, name + 'メロ']) : name;
