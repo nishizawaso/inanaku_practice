@@ -12,3 +12,4 @@
 
 - [嘶く](https://nishizawaso.github.io/inanaku_practice/)
 - [花降らし](https://nishizawaso.github.io/inanaku_practice/hanafurashi/)
+- [Louder 练习](https://nishizawaso.github.io/inanaku_practice/louder/) · [校对页](https://nishizawaso.github.io/inanaku_practice/louder/review.html)
