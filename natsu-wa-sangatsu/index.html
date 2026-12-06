@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Louder · 校对</title>
+<title>夏は三月の野に咲く · 练习</title>
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1f;--mute:#6b6b70;--line:#dcd9d1;--card:#fff;--accent:#1f6f43;--accent-fg:#fff;--sel:#dff0e5;--hot:#b3261e}
 @media(prefers-color-scheme:dark){:root{--bg:#17171a;--fg:#ececee;--mute:#9a9aa2;--line:#33333a;--card:#202024;--accent:#58c58c;--accent-fg:#0d1f15;--sel:#1e3628;--hot:#ff8a80}}
@@ -33,7 +33,7 @@ main{padding:8px 0 48px}
 .bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
 .bar{min-height:64px;padding:6px 9px;display:block;vertical-align:top;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;text-align:left;cursor:pointer;min-width:0}
 .bar b{display:block;font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums}
-.bar span{display:block;font-size:12.5px;line-height:1.35;color:var(--mute)}
+.bar span{display:block;font-size:12.5px;line-height:1.35;color:var(--mute);white-space:normal}
 .bar i{display:inline-block;margin-right:7px;font-style:normal;white-space:nowrap}
 .bar.sel{background:var(--sel);border-color:var(--accent)}
 .bar.play{border-color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot)}
@@ -53,14 +53,13 @@ main{padding:8px 0 48px}
 .selection-tools .btn{white-space:normal;max-width:115px;padding:6px 8px;font-size:13px}
 .bar:disabled,.sec:disabled{opacity:.45;cursor:default}
 </style></head><body>
-<div class="wrap"><h1><span id="song-title">Louder</span> <small id="song-info" data-meter="4/4" data-unit="quarter" data-bpm="195">4/4 · 四分音符 = 195 · 171 小节</small></h1>
+<div class="wrap"><h1><span id="song-title">夏は三月の野に咲く</span> <small id="song-info" data-meter="4/4" data-unit="quarter" data-bpm="87">4/4 · 四分音符 = 87 · 92 小节</small></h1>
 <div class="practice-nav">
-<label><span data-i18n="song">曲目</span><select id="song-picker"><option value="../">嘶く</option><option value="../hanafurashi/">花降らし</option><option value="../louder/" selected>Louder</option></select></label>
+<label><span data-i18n="song">曲目</span><select id="song-picker"><option value="../">嘶く</option><option value="../hanafurashi/">花降らし</option><option value="../louder/">Louder</option><option value="../natsu-wa-sangatsu/" selected>夏は三月の野に咲く</option></select></label>
 
 <label><span data-i18n="language">语言</span><select id="language-picker">
 <option value="zh" lang="zh">中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option>
 </select></label>
-<a class="btn" style="color:var(--accent)" href="./" data-i18n="relatedPage">返回练习</a>
 </div></div>
 <header><div class="wrap">
 <div class="transport">
@@ -83,16 +82,10 @@ main{padding:8px 0 48px}
 <nav class="row" id="sections" aria-label="快速播放段落"><span data-i18n="sections">段落</span></nav>
 <p class="hint" id="range-hint" aria-live="polite"></p>
 <div id="grid"></div>
-<div class="sec" style="cursor:default">问题记录</div>
-<p class="hint" style="margin-top:0">按 N（或下面的按钮）把当前选中的小节和声部写进记录，补一句描述，整段复制给 Claude。</p>
-<textarea id="notes" placeholder="例：m17 主音吉他：第 3 拍应该是推弦到 B4"
- style="width:100%;min-height:170px;font:15px/1.5 Consolas,'Microsoft YaHei',monospace;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px"></textarea>
-<div class="row"><button class="btn" id="note">记下选中的小节 (N)</button><button class="btn" id="copy">复制记录</button><span class="hint" id="copied" style="margin:0"></span></div>
 </div></main>
 <script>
-const D={"bars": [-0.6731, 0.5584, 1.7885, 3.02, 4.2508, 5.4815, 6.7123, 7.9431, 9.1754, 10.4061, 11.6385, 12.8685, 14.1, 15.33, 16.56, 17.7908, 19.02, 20.2508, 21.48, 22.7115, 23.9415, 25.1723, 26.4008, 27.6323, 28.8631, 30.0938, 31.3246, 32.5554, 33.7877, 35.02, 36.2523, 37.4831, 38.7138, 39.9431, 41.1723, 42.4031, 43.6323, 44.8623, 46.0923, 47.3231, 48.5554, 49.7846, 51.0154, 52.2461, 53.4754, 54.7062, 55.9377, 57.1708, 58.4, 59.6338, 60.8677, 62.1, 63.3323, 64.5631, 65.7923, 67.0231, 68.2546, 69.4846, 70.7146, 71.9446, 73.1754, 74.4062, 75.6354, 76.8662, 78.0954, 79.3277, 80.56, 81.7892, 83.02, 84.2515, 85.4823, 86.7123, 87.9431, 89.1738, 90.4046, 91.6354, 92.8669, 94.0969, 95.3285, 96.56, 97.7923, 99.0216, 100.2523, 101.4831, 102.7154, 103.9446, 105.1754, 106.4046, 107.6354, 108.8662, 110.0969, 111.3277, 112.5569, 113.7862, 115.0177, 116.2508, 117.48, 118.7123, 119.9431, 121.1746, 122.4046, 123.6369, 124.8677, 126.0985, 127.33, 128.56, 129.7908, 131.0216, 132.2523, 133.4839, 134.7154, 135.9477, 137.1792, 138.4115, 139.6416, 140.8693, 142.0969, 143.3231, 144.5531, 145.7838, 147.0154, 148.2484, 149.4808, 150.7131, 151.9461, 153.1769, 154.4077, 155.6392, 156.8692, 158.0984, 159.3277, 160.5569, 161.7877, 163.0169, 164.2477, 165.4784, 166.7092, 167.9431, 169.1754, 170.4062, 171.6377, 172.8677, 174.0985, 175.33, 176.56, 177.7908, 179.02, 180.2523, 181.4831, 182.7138, 183.9446, 185.1754, 186.4069, 187.6385, 188.8707, 190.1015, 191.3323, 192.5631, 193.7931, 195.0231, 196.2539, 197.4846, 198.7154, 199.9454, 201.1769, 202.4069, 203.6369, 204.8677, 206.0985, 207.3277, 208.5546, 209.7901], "pulses": 4, "tracks": [{"key": "full", "label": "原曲", "src": "audio/full.m4a"}, {"key": "instrum", "label": "伴奏", "src": "audio/instrum.m4a"}, {"key": "vocal", "label": "人声", "src": "audio/vocal.m4a"}, {"key": "guitar", "label": "吉他（合）", "src": "audio/guitar.m4a"}, {"key": "piano", "label": "键盘", "src": "audio/piano.m4a"}, {"key": "other", "label": "弦乐 / 其他", "src": "audio/other.m4a"}, {"key": "bass", "label": "贝斯", "src": "audio/bass.m4a"}, {"key": "drums", "label": "鼓", "src": "audio/drums.m4a"}], "sections": {"2": "Intro-I", "10": "Intro-II", "26": "A", "34": "B", "42": "C", "50": "D", "70": "E", "78": "F", "110": "G", "126": "H", "136": "I", "152": "J"}, "chords": {"2": "D5", "3": "D5", "4": "Dm", "5": "Dsus4", "6": "Bbmaj7", "7": "Bb6", "8": "C", "9": "C Bbmaj7", "10": "Bbmaj7", "11": "C Dm", "12": "Dm", "13": "Dm Bb", "14": "Bb", "15": "C Dm", "16": "Dm", "17": "Dm Bb", "18": "Bb", "19": "C Dm", "20": "Dm", "21": "Dm/C Bb", "22": "Bb", "23": "Bbmaj7", "24": "A7sus4", "25": "A", "26": "Dm", "27": "Dm", "28": "Dm", "29": "Dm", "30": "Bb", "31": "Bb", "32": "C", "33": "C/G", "34": "Dm", "35": "Dm", "36": "Dm", "37": "Dm Bb", "38": "Bb", "39": "Bb", "40": "C7", "41": "C7", "42": "D5", "43": "D5", "44": "D5", "45": "D5", "46": "Bbmaj7", "47": "Bbmaj7", "48": "Asus4", "49": "A Bm7", "50": "Bm7", "51": "Bm7 Gmaj7", "52": "Gmaj7", "53": "Gmaj7 D", "54": "D", "55": "D A", "56": "A", "57": "A Bm7", "58": "Bm7", "59": "Bm7 Gmaj7", "60": "Gmaj7", "61": "Gmaj7 D", "62": "D", "63": "D", "64": "A", "65": "A", "66": "Gmaj7", "67": "Gmaj7", "68": "Asus4", "69": "Asus4", "70": "Bbsus2", "71": "Bbsus2", "72": "Bbsus2", "73": "Bbsus2", "74": "Gm/D", "75": "Gm/D Dm", "76": "C", "77": "C", "78": "Bbmaj7", "79": "Bbmaj7", "80": "C", "81": "C Dm", "82": "Dm", "83": "Dm C", "84": "C", "85": "C", "86": "Bb", "87": "Bb", "88": "C", "89": "C", "90": "Bbmaj7", "91": "Bbmaj7", "92": "Asus4", "93": "A Bm7", "94": "Bm7", "95": "Bm7 Gmaj7", "96": "Gmaj7", "97": "Gmaj7 D", "98": "D", "99": "D A", "100": "A", "101": "A Bm7", "102": "Bm7", "103": "Bm7 Gmaj7", "104": "Gmaj7", "105": "Gmaj7 D", "106": "D", "107": "D", "108": "A", "109": "A", "110": "Gmaj7", "111": "Gmaj7", "112": "Bm7", "113": "Bm7", "114": "Gmaj7", "115": "Gmaj7", "116": "Bm7", "117": "Bm7", "118": "Gmaj7", "119": "Gmaj7", "120": "A", "121": "A", "122": "Bm7", "123": "Bm7", "124": "D", "125": "D Asus4", "126": "Gmaj7", "127": "Gmaj7", "128": "A", "129": "A", "130": "Bm7", "131": "Bm7", "132": "F#", "133": "F#", "134": "N.C.", "135": "N.C. F#m", "136": "F#m D", "137": "D Gmaj7", "138": "Gmaj7", "139": "Gmaj7 D", "140": "D", "141": "D A", "142": "A", "143": "A Bm7", "144": "Bm7", "145": "Bm7 Gmaj7", "146": "Gmaj7", "147": "Gmaj7 D", "148": "D", "149": "D A", "150": "A", "151": "A Gmaj7", "152": "Gmaj7", "153": "A Bm", "154": "Bm", "155": "Bm Gmaj7", "156": "Gmaj7", "157": "A Bm", "158": "Bm", "159": "Bm Gmaj7", "160": "Gmaj7", "161": "A Bm", "162": "Bm", "163": "Bm Gmaj7", "164": "Gmaj7", "165": "Gmaj7", "166": "F#7sus4", "167": "F#m", "168": "Gmaj7", "169": "Gmaj7", "170": "Gmaj7", "171": "Gmaj7"}};
+const D={"bars": [0.9007, 3.6631, 6.4217, 9.1803, 11.9351, 14.6945, 17.4531, 20.2121, 22.971, 25.73, 28.4876, 31.2455, 34.0048, 36.7627, 39.5214, 42.279, 45.0373, 47.7955, 50.5551, 53.3145, 56.0745, 58.8341, 61.5931, 64.3521, 67.1097, 69.8669, 72.6252, 75.3831, 78.1407, 80.899, 83.6569, 86.4152, 89.1748, 91.9334, 94.6917, 97.4503, 100.2083, 102.9655, 105.7248, 108.4841, 111.2417, 114.0007, 116.76, 119.5186, 122.2776, 125.0366, 127.7959, 130.5551, 133.3151, 136.0745, 138.8345, 141.5941, 144.3545, 147.1141, 149.8731, 152.6307, 155.3879, 158.1452, 160.9034, 163.661, 166.4179, 169.1752, 171.9334, 174.6924, 177.4503, 180.21, 182.969, 185.7283, 188.4879, 191.2476, 194.0062, 196.7662, 199.5262, 202.2845, 205.0427, 207.8, 210.5579, 213.3159, 216.0752, 218.8348, 221.5927, 224.3517, 227.111, 229.869, 232.6262, 235.3852, 238.1431, 240.8997, 243.6586, 246.4169, 249.1731, 251.9324, 254.6917], "pulses": 4, "tracks": [{"key": "full", "label": "原曲", "src": "audio/full.m4a"}, {"key": "instrum", "label": "伴奏", "src": "audio/instrum.m4a"}, {"key": "vocal", "label": "人声", "src": "audio/vocal.m4a"}, {"key": "guitar", "label": "吉他（合）", "src": "audio/guitar.m4a"}, {"key": "piano", "label": "键盘", "src": "audio/piano.m4a"}, {"key": "other", "label": "弦乐 / 其他", "src": "audio/other.m4a"}, {"key": "bass", "label": "贝斯", "src": "audio/bass.m4a"}, {"key": "drums", "label": "鼓", "src": "audio/drums.m4a"}], "sections": {"1": "Intro", "12": "A", "28": "B", "32": "Chorus", "42": "Inter", "50": "2A", "58": "2B", "62": "2Chorus", "72": "C", "82": "Last Chorus", "92": "Outro"}, "chords": {"1": "Bb", "2": "Bb", "3": "Bb", "4": "Eb F", "5": "Gm", "6": "Eb F", "7": "Gm", "8": "Eb F", "9": "Gm7/D Gm", "10": "Eb F", "11": "Bb", "12": "Eb F", "13": "Gm", "14": "Eb F", "15": "Gm", "16": "Eb F", "17": "Bbmaj7/D Gm", "18": "Eb F", "19": "Gm", "20": "Eb F", "21": "Gm", "22": "Eb F", "23": "Gm", "24": "Eb F", "25": "Bbmaj7/D Gm", "26": "Eb F", "27": "Bb D/Bb", "28": "Eb Bbmaj7/D", "29": "F Gm", "30": "Eb Bbmaj7/D", "31": "Fsus4 F6", "32": "Eb F", "33": "Bb Dm7/A Gm", "34": "Eb F", "35": "Gm D D/F#", "36": "Eb F", "37": "Bbmaj7/D Gm", "38": "Eb C7", "39": "Eb F Gm", "40": "Eb C7", "41": "Eb F Bb", "42": "Eb F", "43": "Gm", "44": "Eb F", "45": "Gm", "46": "Eb F", "47": "Gm7/D Gm", "48": "Eb F", "49": "Bb", "50": "Eb F", "51": "Gm", "52": "Eb F", "53": "Gm", "54": "Eb F", "55": "Bbmaj7/D Gm", "56": "Eb F", "57": "Bb D/Bb", "58": "Eb Bbmaj7/D", "59": "F Gm", "60": "Eb Bbmaj7/D", "61": "Fsus4 Bb/F", "62": "Eb F", "63": "Bb Dm7/A Gm", "64": "Eb F", "65": "Gm D D/F#", "66": "Eb F", "67": "Bbmaj7/D Gm", "68": "Eb C7", "69": "Eb F Gm", "70": "Eb C7", "71": "Eb F Bb F7/Bb", "72": "Bb D7/A Eb", "73": "F Bb D7/A", "74": "Gm Eb", "75": "F Gm", "76": "D7 Eb", "77": "F Bbmaj7/D D7", "78": "Gm Eb", "79": "Eb6 Fsus4", "80": "Fsus4 F", "81": "F", "82": "Eb F", "83": "Bb Dm7/A Gm", "84": "Eb F", "85": "Gm D7", "86": "Eb F", "87": "Bbmaj7/D Gm", "88": "Eb C7", "89": "Eb F Gm", "90": "Eb C7", "91": "Eb F Bb", "92": "Bb"}};
 const translations = {
-  relatedPage: ["返回练习", "Back to practice", "練習に戻る"],
   practice: ['练习', 'Practice', '練習'],
   song: ['曲目', 'Song', '曲目'],
   language: ['语言', 'Language', '言語'],
@@ -101,7 +94,7 @@ const translations = {
   speed: ['速度', 'Speed', '速度'],
   sections: ['段落', 'Sections', 'セクション'],
   sectionNav: ['快速播放段落', 'Jump to a section', 'セクションを再生'],
-  hint: ['点段落直接播放，或点两个小节选择范围。← → 移动选区，L 开关循环，N 记下问题。', 'Play a section or tap two bars to select a range. Use ← → to move it and L to toggle looping.', 'セクションを選んで再生するか、2つの小節を選んで範囲を指定します。← →で範囲を移動、Lでループを切り替えます。'],
+  hint: ['点段落直接播放，或点两个小节选择范围。← → 移动选区，L 开关循环。', 'Play a section or tap two bars to select a range. Use ← → to move it and L to toggle looping.', 'セクションを選んで再生するか、2つの小節を選んで範囲を指定します。← →で範囲を移動、Lでループを切り替えます。'],
   lockedHint: ['选段已锁定。点段内小节跳播，循环仍从选段开头开始。', 'Range locked. Tap a bar inside it to jump there. Loops still return to the start of the range.', '範囲を固定しました。範囲内の小節から再生できます。ループは範囲の先頭に戻ります。'],
   play: ['播放', 'Play', '再生'], pause: ['暂停', 'Pause', '一時停止'],
   clear: ['取消选择', 'Clear selection', '選択を解除'],
@@ -182,7 +175,7 @@ const subGuitars=new Set(['lead','rhythm','acoustic','gtl','gtr']);
 const player=new Audio(); player.preload='metadata'; player.preservesPitch=true; player.webkitPreservesPitch=true;
 let mode='single', single=mainKey, mixed=new Set(parts.slice(0,1).map(t=>t.key)), minus=parts[0]?.key;
 let context, prepared=null, loading=null, blobUrl=null, version=0, playVersion=0;
-let wanted=Math.max(0,D.bars[0]), going=false, rate=1, loop=true, lead=false, sel=null, pending=false, shown=0;
+let wanted=D.bars[0], going=false, rate=1, loop=true, lead=false, sel=null, pending=false, shown=0;
 let locked=false, activeError=null, mixProgress=null;
 function paintStatus() {
   $('error').textContent = activeError ? tr(...activeError.map(value => value?.key && tracks.has(value.key) ? trackName(value) : value)) : '';
@@ -202,7 +195,7 @@ class MixError extends Error {
 }
 function ready(){return prepared!==null&&player.readyState>=1}
 function now(){return ready()?player.currentTime:wanted}
-function seek(t){wanted=Math.max(0,t);if(ready())player.currentTime=wanted}
+function seek(t){wanted=t;if(ready())player.currentTime=t}
 function region(){const a=sel?sel.a:1,b=sel?sel.b:N;return{a,b,start:D.bars[a-1],end:D.bars[b]}}
 function enter(){const r=region();return lead&&r.a>1?D.bars[r.a-2]:r.start}
 function restartPosition(){return locked ? region().start : enter()}
@@ -462,17 +455,6 @@ starts.forEach((s,k)=>{
   }
 });
 $('play').onclick=toggle;
-const notes=$('notes'),KEY='notes-'+location.pathname;
-try{notes.value=localStorage.getItem(KEY)||''}catch(e){}
-notes.addEventListener('input',()=>{try{localStorage.setItem(KEY,notes.value)}catch(e){}});
-function addNote(){const bar=Math.max(barAt(now()),1),where=sel?(sel.a===sel.b?'m'+sel.a:'m'+sel.a+'-'+sel.b):'m'+bar;
-  const label=k=>tracks.get(k)?.label||'',part=mode==='single'?label(single):mode==='minus'?'原曲减'+label(minus):[...mixed].map(label).join('+');
-  notes.value+=(notes.value&&!notes.value.endsWith('\n')?'\n':'')+where+' '+part+'： ';notes.dispatchEvent(new Event('input'));notes.focus()}
-$('note').onclick=addNote;
-$('copy').onclick=()=>navigator.clipboard.writeText(notes.value).then(()=>{$('copied').textContent='已复制'});
-document.addEventListener('keydown',e=>{if(e.target===notes){e.stopImmediatePropagation();return}
-  if(e.key==='n'||e.key==='N'){e.preventDefault();addNote()}},true);
-
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input, select, textarea, [contenteditable]')||e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
